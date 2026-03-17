@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rendez-vous – Cabinet Dr Selma Bennis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dental-visuals.css" />
+</head>
+<body>
+<nav class="nav scrolled" id="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">🦷 <span class="nav__logo-text">Dr Selma Bennis</span></a>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="index.html" class="nav__link">Accueil</a></li>
+      <li><a href="about.html" class="nav__link">À propos</a></li>
+      <li><a href="services.html" class="nav__link">Services</a></li>
+      <li><a href="gallery.html" class="nav__link">Galerie</a></li>
+      <li><a href="contact.html" class="nav__link">Contact</a></li>
+      <li><a href="appointment.html" class="nav__cta">Prendre RDV</a></li>
+    </ul>
+    <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="section-tag">Réservation en ligne</p>
+    <h1>Prendre Rendez-vous</h1>
+    <p>Réservez votre consultation en quelques secondes. Nous vous confirmerons sous 24h.</p>
+  </div>
+</section>
+
+<section class="appointment-section">
+  <div class="container">
+    <div class="appointment-grid">
+      <div class="appointment-info">
+        <p class="section-tag">Informations utiles</p>
+        <h2>Votre première visite</h2>
+        <p>Lors de votre première consultation, Dr Selma Bennis réalisera un bilan complet de votre santé dentaire et vous proposera un plan de traitement adapté à vos besoins.</p>
+
+        <div class="appt-info-cards">
+          <div class="appt-info-card">
+            <div class="appt-info-card__icon">🕐</div>
+            <div>
+              <strong>Horaires d'ouverture</strong>
+              <span>Lun–Ven : 9h00 – 19h00<br/>Samedi : 9h00 – 13h00</span>
+            </div>
+          </div>
+          <div class="appt-info-card">
+            <div class="appt-info-card__icon">📍</div>
+            <div>
+              <strong>Notre adresse</strong>
+              <span>123 Boulevard Zerktouni<br/>Casablanca 20000, Maroc</span>
+            </div>
+          </div>
+          <div class="appt-info-card">
+            <div class="appt-info-card__icon">📞</div>
+            <div>
+              <strong>Urgences dentaires</strong>
+              <span>+212 5 22 XX XX XX<br/>Disponible du Lun–Sam</span>
+            </div>
+          </div>
+          <div class="appt-info-card">
+            <div class="appt-info-card__icon">🎁</div>
+            <div>
+              <strong>Première consultation offerte</strong>
+              <span>Bilan dentaire complet gratuit pour tout nouveau patient.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="appointment-form-wrap">
+        <h3>Réserver une Consultation</h3>
+
+        <form id="appointmentForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Nom complet *</label>
+              <input type="text" id="name" name="name" placeholder="Votre nom et prénom" required />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="phone">Téléphone *</label>
+              <input type="tel" id="phone" name="phone" placeholder="+212 6 XX XX XX XX" required />
+              <span class="form-error"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Adresse email *</label>
+            <input type="email" id="email" name="email" placeholder="votre@email.com" required />
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">Date souhaitée *</label>
+              <input type="date" id="date" name="date" required min="" />
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="service">Type de soin</label>
+              <select id="service" name="service">
+                <option value="">Sélectionner un service</option>
+                <option value="bilan">Bilan dentaire</option>
+                <option value="blanchiment">Blanchiment dentaire</option>
+                <option value="implant">Implant dentaire</option>
+                <option value="orthodontie">Orthodontie</option>
+                <option value="detartrage">Détartrage</option>
+                <option value="urgence">Urgence dentaire</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message (optionnel)</label>
+            <textarea id="message" name="message" placeholder="Décrivez votre problème dentaire ou vos questions…"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary form-submit">Envoyer ma demande de RDV</button>
+        </form>
+
+        <div id="appointmentSuccess" class="form-success">
+          <div class="form-success__icon">✅</div>
+          <h4>Demande envoyée avec succès !</h4>
+          <p>Merci <strong></strong>. Nous vous contacterons dans les 24h pour confirmer votre rendez-vous.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo">🦷 <span class="nav__logo-text">Dr Selma Bennis</span></a>
+        <p>Cabinet dentaire moderne à Casablanca.</p>
+      </div>
+      <div class="footer__links"><h4>Navigation</h4><ul>
+        <li><a href="index.html">Accueil</a></li><li><a href="about.html">À propos</a></li>
+        <li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer__links"><h4>Services</h4><ul>
+        <li><a href="services.html">Bilan Dentaire</a></li><li><a href="services.html">Blanchiment</a></li>
+        <li><a href="services.html">Implants</a></li><li><a href="services.html">Orthodontie</a></li>
+      </ul></div>
+      <div class="footer__contact-info"><h4>Contact</h4>
+        <p>📍 123 Boulevard Zerktouni, Casablanca 20000</p>
+        <p>📞 +212 5 22 XX XX XX</p>
+        <p>✉️ contact@drselmabennis.ma</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 Cabinet Dr Selma Bennis. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Set min date to today
+  const dateInput = document.getElementById('date');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+  }
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

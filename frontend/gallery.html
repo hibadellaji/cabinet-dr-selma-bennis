@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galerie – Cabinet Dr Selma Bennis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dental-visuals.css" />
+  <style>
+    .gallery-filter { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:48px; }
+    .filter-btn {
+      padding:8px 20px; border-radius:100px; font-family:var(--font-body); font-size:0.85rem; font-weight:500;
+      cursor:pointer; transition:all var(--transition); border:1.5px solid var(--gray-200); color:var(--text-light); background:var(--white);
+    }
+    .filter-btn.active, .filter-btn:hover { background:var(--petrol); color:var(--white); border-color:var(--petrol); }
+    .gallery-full-grid {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+    }
+    .gallery-full-item {
+      border-radius:var(--radius); overflow:hidden; position:relative; cursor:pointer;
+      background:linear-gradient(135deg,var(--petrol-dark),var(--petrol-mid));
+      transition:all var(--transition);
+    }
+    .gallery-full-item:hover { transform:scale(1.02); box-shadow:var(--shadow-lg); }
+    .gallery-full-item.large { grid-column:span 2; }
+    .gallery-full-item.tall { grid-row:span 2; }
+    .gallery-cell {
+      width:100%; padding-bottom:75%; position:relative;
+    }
+    .gallery-full-item.large .gallery-cell { padding-bottom:56%; }
+    .gallery-full-item.tall .gallery-cell { padding-bottom:160%; }
+    .gallery-cell-inner {
+      position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px;
+      color:rgba(255,255,255,0.7); text-align:center; padding:20px;
+    }
+    .gallery-cell-icon { font-size:2.8rem; opacity:0.6; }
+    .gallery-cell-label {
+      position:absolute; bottom:0; left:0; right:0;
+      background:linear-gradient(transparent,rgba(8,58,80,0.92));
+      padding:32px 16px 16px; color:var(--white); font-size:0.85rem; font-weight:500;
+      transform:translateY(100%); transition:transform var(--transition);
+    }
+    .gallery-full-item:hover .gallery-cell-label { transform:translateY(0); }
+  </style>
+</head>
+<body>
+<nav class="nav scrolled" id="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">🦷 <span class="nav__logo-text">Dr Selma Bennis</span></a>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="index.html" class="nav__link">Accueil</a></li>
+      <li><a href="about.html" class="nav__link">À propos</a></li>
+      <li><a href="services.html" class="nav__link">Services</a></li>
+      <li><a href="gallery.html" class="nav__link active">Galerie</a></li>
+      <li><a href="contact.html" class="nav__link">Contact</a></li>
+      <li><a href="appointment.html" class="nav__cta">Prendre RDV</a></li>
+    </ul>
+    <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="section-tag">Notre espace</p>
+    <h1>Galerie du Cabinet</h1>
+    <p>Découvrez notre environnement de soins moderne, nos équipements de pointe et nos salles de traitement confortables.</p>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <div class="container">
+    <div class="gallery-filter">
+      <button class="filter-btn active">Tout voir</button>
+      <button class="filter-btn">Le Cabinet</button>
+      <button class="filter-btn">Équipements</button>
+      <button class="filter-btn">Salles de traitement</button>
+      <button class="filter-btn">Avant / Après</button>
+    </div>
+
+    <div class="gallery-full-grid">
+      <div class="gallery-full-item large">
+        <div class="gallery-cell">
+          <div class="gallery-cell-inner" style="background:linear-gradient(135deg,#083a50,#1a7a9a)">
+            <div class="gallery-cell-icon">🏥</div>
+            <p style="font-size:0.85rem">Façade & Accueil Principal</p>
+          </div>
+          <div class="gallery-cell-label">Accueil du cabinet – Vue d'ensemble</div>
+        </div>
+      </div>
+
+      <div class="gallery-full-item tall">
+        <div class="gallery-cell">
+          <div class="gallery-cell-inner" style="background:linear-gradient(180deg,#0d4f6b,#2a9abd)">
+            <div class="gallery-cell-icon">🦷</div>
+            <p style="font-size:0.85rem">Salle de Soins n°1</p>
+          </div>
+          <div class="gallery-cell-label">Salle de soins principale</div>
+        </div>
+      </div>
+
+      <div class="gallery-full-item">
+        <div class="gallery-cell">
+          <div class="gallery-cell-inner" style="background:linear-gradient(135deg,#1a3a50,#0d7a8a)">
+            <div class="gallery-cell-icon">🔬</div>
+            <p style="font-size:0.85rem">Scanner 3D CBCT</p>
+          </div>
+          <div class="gallery-cell-label">Scanner CBCT dernière génération</div>
+        </div>
+      </div>
+
+      <div class="gallery-full-item">
+        <div class="gallery-cell">
+          <div class="gallery-cell-inner" style="background:linear-gradient(135deg,#0a4a6a,#15659a)">
+            <div class="gallery-cell-icon">💡</div>
+            <p style="font-size:0.85rem">Salle de Chirurgie</p>
+          </div>
+          <div class="gallery-cell-label">Bloc chirurgical stérilisé</div>
+        </div>
+      </div>
+
+      <div class="gallery-full-item">
+        <div class="gallery-cell">
+          <div class="gallery-cell-inner" style="background:linear-gradient(135deg,#0c5060,#1a8a7a)">
+            <div class="gallery-cell-icon">🧹</div>
+            <p style="font-size:0.85rem">Zone de Stérilisation</p>
+          </div>
+          <div class="gallery-cell-label">Protocole de stérilisation certifié</div>
+        </div>
+      </div>
+
+      <div class="gallery-full-item large">
+        <div class="gallery-cell">
+          <div class="gallery-cell-inner" style="background:linear-gradient(135deg,#1a4060,#2a8aaa)">
+            <div class="gallery-cell-icon">🛋️</div>
+            <p style="font-size:0.85rem">Salle d'Attente</p>
+          </div>
+          <div class="gallery-cell-label">Salle d'attente confortable et moderne</div>
+        </div>
+      </div>
+
+      <div class="gallery-full-item">
+        <div class="gallery-cell">
+          <div class="gallery-cell-inner" style="background:linear-gradient(135deg,#0d3f5f,#1a6a8a)">
+            <div class="gallery-cell-icon">📸</div>
+            <p style="font-size:0.85rem">Radiologie Numérique</p>
+          </div>
+          <div class="gallery-cell-label">Radiologie numérique faible dose</div>
+        </div>
+      </div>
+
+      <div class="gallery-full-item">
+        <div class="gallery-cell">
+          <div class="gallery-cell-inner" style="background:linear-gradient(135deg,#0a4060,#257a9a)">
+            <div class="gallery-cell-icon">⚗️</div>
+            <p style="font-size:0.85rem">Équipement de Blanchiment</p>
+          </div>
+          <div class="gallery-cell-label">Système de blanchiment LED professionnel</div>
+        </div>
+      </div>
+
+      <div class="gallery-full-item">
+        <div class="gallery-cell">
+          <div class="gallery-cell-inner" style="background:linear-gradient(135deg,#083050,#1a5a7a)">
+            <div class="gallery-cell-icon">🦷</div>
+            <p style="font-size:0.85rem">Avant / Après – Sourire</p>
+          </div>
+          <div class="gallery-cell-label">Résultat traitement orthodontique</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="container">
+    <div class="cta-strip__inner">
+      <div>
+        <h3 class="cta-strip__title">Visitez notre cabinet</h3>
+        <p class="cta-strip__sub">Prenez rendez-vous et découvrez notre espace en personne.</p>
+      </div>
+      <a href="appointment.html" class="btn btn--white">Prendre Rendez-vous</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo">🦷 <span class="nav__logo-text">Dr Selma Bennis</span></a>
+        <p>Cabinet dentaire moderne à Casablanca.</p>
+      </div>
+      <div class="footer__links"><h4>Navigation</h4><ul>
+        <li><a href="index.html">Accueil</a></li><li><a href="about.html">À propos</a></li>
+        <li><a href="services.html">Services</a></li><li><a href="gallery.html">Galerie</a></li>
+        <li><a href="appointment.html">Rendez-vous</a></li><li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer__links"><h4>Services</h4><ul>
+        <li><a href="services.html">Bilan Dentaire</a></li><li><a href="services.html">Blanchiment</a></li>
+        <li><a href="services.html">Implants</a></li><li><a href="services.html">Orthodontie</a></li>
+      </ul></div>
+      <div class="footer__contact-info"><h4>Contact</h4>
+        <p>📍 123 Boulevard Zerktouni, Casablanca 20000</p>
+        <p>📞 +212 5 22 XX XX XX</p>
+        <p>✉️ contact@drselmabennis.ma</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 Cabinet Dr Selma Bennis. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Gallery filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

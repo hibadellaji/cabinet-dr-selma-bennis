@@ -1,0 +1,65 @@
+services:
+  # ===== PostgreSQL Database =====
+  - type: pserv
+    name: dental-postgres
+    runtime: image
+    image:
+      url: docker.io/library/postgres:16-alpine
+    envVars:
+      - key: POSTGRES_DB
+        value: dental_clinic
+      - key: POSTGRES_USER
+        value: dental_user
+      - key: POSTGRES_PASSWORD
+        generateValue: true
+    disk:
+      name: postgres-data
+      mountPath: /var/lib/postgresql/data
+      sizeGB: 1
+
+  # ===== Node.js Backend =====
+  - type: web
+    name: dental-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: DB_HOST
+        fromService:
+          name: dental-postgres
+          type: pserv
+          property: host
+      - key: DB_PORT
+        fromService:
+          name: dental-postgres
+          type: pserv
+          property: port
+      - key: DB_NAME
+        value: dental_clinic
+      - key: DB_USER
+        value: dental_user
+      - key: DB_PASSWORD
+        fromService:
+          name: dental-postgres
+          type: pserv
+          envVarKey: POSTGRES_PASSWORD
+      - key: CORS_ORIGIN
+        value: https://dental-frontend.onrender.com
+    healthCheckPath: /health
+
+  # ===== Nginx Frontend =====
+  - type: web
+    name: dental-frontend
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    envVars:
+      - key: BACKEND_URL
+        fromService:
+          name: dental-backend
+          type: web
+          property: host

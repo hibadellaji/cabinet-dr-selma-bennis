@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administration – Cabinet Dr Selma Bennis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dental-visuals.css" />
+</head>
+<body>
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar__logo">
+      <span style="color:var(--accent)">✦</span> Dr Selma Bennis
+      <small>Panneau d'administration</small>
+    </div>
+    <nav class="admin-nav">
+      <div class="admin-nav__item active" data-target="panel-dashboard">
+        <span class="icon">📊</span> Tableau de bord
+      </div>
+      <div class="admin-nav__item" data-target="panel-appointments">
+        <span class="icon">📅</span> Rendez-vous
+      </div>
+      <div class="admin-nav__item" data-target="panel-messages">
+        <span class="icon">✉️</span> Messages
+      </div>
+      <div class="admin-nav__item" style="margin-top:auto; border-top: 1px solid rgba(255,255,255,0.1); margin-top:40px; padding-top:16px;">
+        <span class="icon">🔗</span>
+        <a href="index.html" style="color:inherit">Retour au site</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="admin-content">
+
+    <!-- DASHBOARD PANEL -->
+    <div id="panel-dashboard" class="admin-panel">
+      <div class="admin-header">
+        <h1>Tableau de bord</h1>
+        <span style="font-size:0.85rem;color:var(--text-light)" id="currentDate"></span>
+      </div>
+
+      <div class="admin-stats">
+        <div class="admin-stat-card">
+          <div class="admin-stat-card__icon">📅</div>
+          <div class="admin-stat-card__num" id="apptCount">–</div>
+          <div class="admin-stat-card__label">Rendez-vous total</div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-card__icon">✉️</div>
+          <div class="admin-stat-card__num" id="msgCount">–</div>
+          <div class="admin-stat-card__label">Messages reçus</div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-card__icon">⏳</div>
+          <div class="admin-stat-card__num" id="pendingCount">–</div>
+          <div class="admin-stat-card__label">En attente</div>
+        </div>
+      </div>
+
+      <div class="admin-table-wrap">
+        <h2>Derniers rendez-vous</h2>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Patient</th><th>Téléphone</th><th>Email</th><th>Date</th><th>Statut</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentsTable">
+            <tr><td colspan="7" class="admin-loading">Chargement…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- APPOINTMENTS PANEL -->
+    <div id="panel-appointments" class="admin-panel" style="display:none">
+      <div class="admin-header">
+        <h1>Rendez-vous</h1>
+        <button class="btn btn--primary" onclick="loadAdminData()" style="font-size:0.85rem;padding:10px 20px">↻ Actualiser</button>
+      </div>
+      <div class="admin-table-wrap">
+        <h2>Tous les rendez-vous</h2>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Patient</th><th>Téléphone</th><th>Email</th><th>Date souhaitée</th><th>Statut</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentsTable2">
+            <tr><td colspan="7" class="admin-loading">Chargement…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MESSAGES PANEL -->
+    <div id="panel-messages" class="admin-panel" style="display:none">
+      <div class="admin-header">
+        <h1>Messages reçus</h1>
+        <button class="btn btn--primary" onclick="loadAdminData()" style="font-size:0.85rem;padding:10px 20px">↻ Actualiser</button>
+      </div>
+      <div class="admin-table-wrap">
+        <h2>Messages de contact</h2>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Nom</th><th>Email</th><th>Message</th><th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="messagesTable">
+            <tr><td colspan="5" class="admin-loading">Chargement…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // Set current date
+  const el = document.getElementById('currentDate');
+  if (el) el.textContent = new Date().toLocaleDateString('fr-MA', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+</script>
+<script src="js/main.js"></script>
+<script>
+  // Sync appointments to second table too
+  const origLoad = window.loadAdminData;
+  // Also fill appointmentsTable2
+  const API_BASE2 = '/api';
+  async function syncTable2() {
+    const t2 = document.getElementById('appointmentsTable2');
+    if (!t2) return;
+    try {
+      const res = await fetch(`${API_BASE2}/appointments`);
+      const appts = await res.json();
+      const pendingCount = document.getElementById('pendingCount');
+      if (pendingCount) pendingCount.textContent = appts.length || 0;
+      if (!appts.length) {
+        t2.innerHTML = '<tr><td colspan="7" class="admin-loading">Aucun rendez-vous.</td></tr>';
+        return;
+      }
+      t2.innerHTML = appts.map(a => `
+        <tr>
+          <td>${a.id}</td>
+          <td><strong>${a.name}</strong></td>
+          <td>${a.phone}</td>
+          <td>${a.email}</td>
+          <td>${new Date(a.date).toLocaleDateString('fr-MA')}</td>
+          <td><span class="badge badge--pending">En attente</span></td>
+          <td><button class="delete-btn" onclick="deleteAppointment(${a.id})">Supprimer</button></td>
+        </tr>
+      `).join('');
+    } catch { t2.innerHTML = '<tr><td colspan="7" class="admin-loading">Impossible de charger les données.</td></tr>'; }
+  }
+  setTimeout(syncTable2, 500);
+</script>
+</body>
+</html>
